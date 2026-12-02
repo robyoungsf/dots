@@ -70,8 +70,8 @@
       photo: "assets/featured/crunchy-peanut-butter-cold-brew.jpg",
       name: "Crunchy Peanut Butter Cold Brew",
       alt:
-        "A crunchy peanut butter cold brew in a clear cup, topped with " +
-        "cold foam and crushed peanuts, on a light wood counter",
+        "A crunchy peanut butter cold brew in a clear glass, topped with " +
+        "thick cold foam, on a sunlit wood counter",
     },
     {
       photo: "assets/featured/smoky-rose-cardamom-latte.jpg",
