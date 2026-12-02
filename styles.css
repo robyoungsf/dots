@@ -14,7 +14,7 @@
 
   /* Where the top band — wordmark and nav — sits. Pinned, the same on every
      page, home included. */
-  --nav-pinned-top: 1.5rem;
+  --nav-pinned-top: 2.25rem;
   /* --banner-h is the announcement strip's height (banner.js; 0 when there is
      none). The strip stays pinned to the top of the screen, so the band always
      sits that far lower, just under it, and the fixed nav never covers it. */
@@ -1394,7 +1394,7 @@ body:has(.menu-page) .site-footer::after,
   }
 
   :root {
-    --nav-pinned-top: 1.25rem;
+    --nav-pinned-top: 1.875rem;
   }
 
   /* Menu column takes the full width once the layout stacks. */
