@@ -219,17 +219,6 @@
   scrim.className = "top-scrim";
   document.body.appendChild(scrim);
 
-  /* The band starts level with the page's bottom margin and rides up with the
-     scroll until it pins. styles.css owns both positions and does the clamping
-     in a max(); all this has to publish is how far the page has scrolled, which
-     keeps the breakpoints' differing insets working without repeating them
-     here. */
-  function publishScroll() {
-    var docEl = document.documentElement;
-    var y = window.pageYOffset || docEl.scrollTop || 0;
-    docEl.style.setProperty("--scroll-y", y + "px");
-  }
-
   function update() {
     // Dark regions that need the cream nav: the location pages' backdrop,
     // gallery and dark green footer, the menu's dark green footer, and the
@@ -262,24 +251,19 @@
     return false;
   }
 
-  /* One rAF-batched pass per frame: the scroll offset has to land before the
-     nav's position is measured, or navY lags a frame behind the band. */
+  /* One rAF-batched pass per frame. */
   var queued = false;
   function onScroll() {
     if (queued) return;
     queued = true;
     requestAnimationFrame(function () {
       queued = false;
-      publishScroll();
       update();
     });
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
-  /* Straight away, not just on first scroll: a reload can restore a scroll
-     position, and the band would otherwise open at full offset and jump. */
-  publishScroll();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", update);
   } else {

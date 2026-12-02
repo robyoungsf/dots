@@ -12,8 +12,8 @@
      mirrors it off the top-left so the two balance diagonally. */
   --edge-inset: 7.32421875rem;
 
-  /* Where the top band — wordmark and nav — sits. Pinned by default; the home
-     page overrides it below to open lower and ride up. */
+  /* Where the top band — wordmark and nav — sits. Pinned, the same on every
+     page, home included. */
   --nav-pinned-top: 1.5rem;
   /* --banner-h is the announcement strip's height (banner.js; 0 when there is
      none). The strip stays pinned to the top of the screen, so the band always
@@ -23,22 +23,6 @@
   /* How long the selected dot takes to stretch from circle to track. Shared by
      that transition and the progress sweep's delay so the two cannot drift. */
   --hero-dot-stretch: 0.4s;
-}
-
-/* On the home page the band opens level with the page's bottom margin, so the
-   full-bleed hero is framed evenly top and bottom, then rides up with the
-   scroll until it reaches --nav-pinned-top and stays there for the rest of the
-   page. nav.js publishes --scroll-y; the max() is what does the pinning.
-
-   Scoped to pages that actually have a hero: elsewhere the content starts at
-   --edge-inset itself, and dropping the nav to meet it buys nothing. The
-   property is inherited, so .site-nav, .site-nav-home and .top-scrim all pick
-   it up from body. */
-body:has(.home-hero) {
-  --nav-top: max(
-    calc(var(--nav-pinned-top) + var(--banner-h, 0px)),
-    calc(var(--edge-inset) + var(--banner-h, 0px) - var(--scroll-y, 0px))
-  );
 }
 
 /* Announcement strip (banner.js) — pinned to the top of the screen. Sticky
