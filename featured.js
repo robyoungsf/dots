@@ -67,10 +67,10 @@
         "cream and cinnamon, beside a small pumpkin on a pink marble counter",
     },
     {
-      photo: "assets/featured/crunchy-peanut-butter-cold-brew.jpg",
-      name: "Crunchy Peanut Butter Cold Brew",
+      photo: "assets/featured/peanut-butter-cold-brew.jpg",
+      name: "Peanut Butter Cold Brew",
       alt:
-        "A crunchy peanut butter cold brew in a clear glass, topped with " +
+        "A peanut butter cold brew in a clear glass, topped with " +
         "thick cold foam, on a sunlit wood counter",
     },
     {
