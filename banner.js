@@ -20,8 +20,8 @@
  */
 (function () {
   var BANNER = {
-    text: "We will be closed Thanksgiving Day",
-    until: "2026-11-27T00:00:00-06:00",
+    text: "Movie night: The Sting, Thursday, December 10 at 6p",
+    until: "2026-12-11T00:00:00-06:00",
   };
 
   if (!BANNER || !BANNER.text) return;
