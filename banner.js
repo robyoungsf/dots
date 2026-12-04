@@ -20,7 +20,7 @@
  */
 (function () {
   var BANNER = {
-    text: "Movie night: The Sting, Thursday, December 10 at\u00a06p",
+    text: "Movie night at Roscoe: The Sting, Thursday, December 10 at\u00a06p",
     until: "2026-12-11T00:00:00-06:00",
     /* Optional: link the whole strip to a page. */
     href: "movienight/",
