@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dot’s — Movie Night: The Sting</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <style>
+    /* Brand tokens, from brand/index.html. */
+    :root {
+      --green: #242D1D;  /* Pine */
+      --cream: #F8ECD4;  /* Cream */
+      --peach: #EC9D9D;  /* Rose */
+      --serif: "Instrument Serif", "Times New Roman", serif;
+      --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #ddd; }
+
+    /* 3:4 portrait. Sized at 1200 × 1600 CSS px; export at 2x. */
+    .poster {
+      position: relative;
+      width: 1200px; height: 1600px;
+      background: var(--green); color: var(--cream);
+      padding: 120px;            /* keep everything 10% in from every edge */
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Wordmark: top left, 20% of the poster width. */
+    .wordmark {
+      width: 240px; aspect-ratio: 203 / 114;
+      background: var(--cream);
+      -webkit-mask: url(../../../assets/dots-logo.svg) center / contain no-repeat;
+              mask: url(../../../assets/dots-logo.svg) center / contain no-repeat;
+    }
+
+    .kicker {
+      margin: 150px 0 0;
+      font: 500 30px/1 var(--sans);
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--peach);
+    }
+
+    /* Display treatment: Instrument Serif, 0.025em stroke, 0.04em tracking. */
+    .display {
+      font-family: var(--serif); font-weight: 400;
+      -webkit-text-stroke: 0.025em currentColor;
+      font-synthesis: none; letter-spacing: 0.04em;
+      margin: 0;
+    }
+    h1.display { font-size: 300px; line-height: .92; margin-top: 40px; }
+    h1.display span { display: block; }
+    .year {
+      margin: 48px 0 0;
+      font: 400 40px/1.3 var(--sans);
+      opacity: .9;
+    }
+
+    .details {
+      margin-top: auto;
+      border-top: 2px solid var(--olive, #BFBA94);
+      padding-top: 56px;
+      display: grid; grid-template-columns: 1fr; gap: 34px;
+    }
+    .details .when { font-family: var(--serif); font-size: 96px; line-height: 1.02; -webkit-text-stroke: .025em currentColor; letter-spacing: .04em; margin: 0; font-weight: 400; font-synthesis: none; }
+    .details p { margin: 0; font: 400 40px/1.35 var(--sans); max-width: 680px; }
+
+    /* Flower: bottom right, the same 120px in from the edge. */
+    .flower {
+      position: absolute; right: 120px; bottom: 120px;
+      width: 160px; aspect-ratio: 671 / 643;
+      background: var(--peach);
+      -webkit-mask: url(../../../assets/flower.svg) center / contain no-repeat;
+              mask: url(../../../assets/flower.svg) center / contain no-repeat;
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" id="poster">
+    <span class="wordmark" role="img" aria-label="Dot’s wordmark"></span>
+
+    <p class="kicker">Movie night</p>
+    <h1 class="display"><span>The</span><span>Sting</span></h1>
+    <p class="year">1973 · Paul Newman &amp; Robert Redford</p>
+
+    <div class="details">
+      <p class="when">Thursday, December 10</p>
+      <p>7p at Dot’s, Roscoe Village. Grab a coffee and find a seat before the lights go down.</p>
+    </div>
+
+    <span class="flower" aria-hidden="true"></span>
+  </main>
+</body>
+</html>
