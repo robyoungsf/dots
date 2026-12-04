@@ -20,8 +20,10 @@
  */
 (function () {
   var BANNER = {
-    text: "Movie night: The Sting, Thursday, December 10 at 6p",
+    text: "Movie night: The Sting, Thursday, December 10 at\u00a06p",
     until: "2026-12-11T00:00:00-06:00",
+    /* Optional: link the whole strip to a page. */
+    href: "movienight/",
   };
 
   if (!BANNER || !BANNER.text) return;
@@ -35,7 +37,14 @@
   strip.setAttribute("role", "region");
   strip.setAttribute("aria-label", "Announcement");
   var p = document.createElement("p");
-  p.textContent = BANNER.text;
+  if (BANNER.href) {
+    var a = document.createElement("a");
+    a.href = script.getAttribute("src").replace(/banner\.js$/, "") + BANNER.href;
+    a.textContent = BANNER.text;
+    p.appendChild(a);
+  } else {
+    p.textContent = BANNER.text;
+  }
   strip.appendChild(p);
   script.parentNode.insertBefore(strip, script);
 

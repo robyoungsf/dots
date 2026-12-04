@@ -2292,3 +2292,8 @@ html.js-fade .location-panel-image.is-loaded {
     text-align: left;
   }
 }
+
+/* Announcement strip with a link (banner.js BANNER.href): same colour as the
+   text, underlined on hover so it still reads as the strip. */
+.site-banner a { color: inherit; text-decoration: none; }
+.site-banner a:hover, .site-banner a:focus-visible { text-decoration: underline; }
