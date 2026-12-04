@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dot’s — Movie night Instagram post</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <style>
+    /* Instagram spec from brand/index.html: 1080 × 1440 (3:4), 120px in from every edge.
+       Wordmark top-left at 20% of width; flower bottom-right at two-thirds the wordmark's width. */
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #ddd; }
+    .post {
+      position: relative;
+      width: 1080px; height: 1440px;
+      background: #242D1D; color: #F8ECD4;
+      padding: 120px;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+    .wordmark {
+      width: 216px; aspect-ratio: 203 / 114;
+      background: #F8ECD4;
+      -webkit-mask: url(../../../assets/dots-logo.svg) center / contain no-repeat;
+              mask: url(../../../assets/dots-logo.svg) center / contain no-repeat;
+    }
+    .text {
+      flex: 1;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-bottom: 40px;
+    }
+    .headline {
+      margin: 0;
+      font-family: "Instrument Serif", "Times New Roman", serif; font-weight: 400;
+      -webkit-text-stroke: 0.025em currentColor; font-synthesis: none; letter-spacing: 0.04em;
+      font-size: 109px; line-height: 1.02;
+    }
+    .body {
+      margin: 36px 0 0;
+      font: 400 40px/1.35 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    }
+    .flower {
+      width: 144px; aspect-ratio: 671 / 643;
+      align-self: flex-end;
+      background: #EC9D9D;
+      -webkit-mask: url(../../../assets/flower.svg) center / contain no-repeat;
+              mask: url(../../../assets/flower.svg) center / contain no-repeat;
+    }
+  </style>
+</head>
+<body>
+  <main class="post" id="post">
+    <span class="wordmark" role="img" aria-label="Dot’s wordmark"></span>
+    <div class="text">
+      <h1 class="headline">Movie night<br>at Roscoe</h1>
+      <p class="body">The Sting, Thursday, December 10 at 6p<br>Popcorn and dirty sodas</p>
+    </div>
+    <span class="flower" aria-hidden="true"></span>
+  </main>
+</body>
+</html>
