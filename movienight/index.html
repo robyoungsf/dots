@@ -17,58 +17,52 @@
   <!-- Holds the page until the webfont settles, then fades it in. -->
   <script src="../page-load.js"></script>
   <style>
-    /* The poster, responsive: pine ground, cream type, rose flower bottom-right.
-       Same proportions as poster.png, scaled to the viewport. */
+    /* The poster, responsive: pine ground, cream type. Sizes use vh as well as
+       vw so the whole poster fits one screen. */
     .mn {
       --mn-pine: #242D1D; --mn-cream: #F8ECD4; --mn-rose: #EC9D9D;
       background: var(--mn-pine); color: var(--mn-cream);
-      min-height: 100vh; min-height: 100svh;
-      position: relative; overflow: hidden;
-      padding: clamp(6rem, 10vw, 7.5rem) clamp(1.5rem, 10vw, 10rem) clamp(1.5rem, 10vw, 10rem);
+      min-height: calc(100vh - var(--banner-h, 0px)); min-height: calc(100svh - var(--banner-h, 0px));
+      padding: clamp(5.5rem, 14vh, 9rem) clamp(1.5rem, 10vw, 10rem) clamp(1.25rem, 5vh, 4rem);
       display: flex; flex-direction: column;
+      box-sizing: border-box;
+      overflow: hidden;
     }
+    /* Nav and wordmark sit on pine here, so they take the cream. */
+    body:has(.mn) .site-nav-link, body:has(.mn) .site-nav-burger,
+    body:has(.mn) .site-nav-home-logo, body:has(.mn) .site-nav-home { color: #F8ECD4 !important; opacity: 1 !important; }
     .mn-kicker {
-      margin: clamp(2rem, 9vw, 9rem) 0 0;
-      font: 500 clamp(.8rem, 1.6vw, 1.1rem)/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+      margin: 0;
+      font: 500 clamp(.75rem, min(1.4vw, 2vh), 1rem)/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
       letter-spacing: .18em; text-transform: uppercase; color: var(--mn-rose);
     }
     .mn-title {
       font-family: "Instrument Serif", "Times New Roman", serif; font-weight: 400;
       -webkit-text-stroke: .025em currentColor; font-synthesis: none;
-      letter-spacing: .04em; line-height: .92;
-      font-size: clamp(4.5rem, 24vw, 19rem);
-      margin: clamp(1rem, 3vw, 2.5rem) 0 0;
+      letter-spacing: .04em; line-height: .95; white-space: nowrap;
+      font-size: clamp(3.5rem, min(16vw, 20vh), 14rem);
+      margin: clamp(.5rem, 2vh, 1.5rem) 0 0;
     }
-    .mn-title span { display: block; }
     .mn-cast {
-      margin: clamp(1rem, 2.5vw, 2.5rem) 0 0;
-      font: 400 clamp(1rem, 2.6vw, 2.2rem)/1.3 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+      margin: clamp(.5rem, 2vh, 1.5rem) 0 0;
+      font: 400 clamp(.95rem, min(2.2vw, 3vh), 1.8rem)/1.3 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
     }
-    /* Nav and wordmark sit on pine here, so they take the cream. */
-    body:has(.mn) .site-nav-link, body:has(.mn) .site-nav-burger,
-    body:has(.mn) .site-nav-home-logo, body:has(.mn) .site-nav-home { color: #F8ECD4 !important; opacity: 1 !important; }
     .mn-details {
       margin-top: auto;
-      padding-top: clamp(1.5rem, 3.5vw, 3.5rem);
       max-width: 62%;
     }
     .mn-when {
       font-family: "Instrument Serif", "Times New Roman", serif; font-weight: 400;
       -webkit-text-stroke: .025em currentColor; font-synthesis: none; letter-spacing: .04em;
-      font-size: clamp(2.25rem, 7vw, 6rem); line-height: 1.02; margin: 0 0 clamp(.75rem, 2vw, 2rem);
+      font-size: clamp(2rem, min(5.5vw, 8vh), 5rem); line-height: 1.02; margin: 0 0 clamp(.5rem, 1.5vh, 1.25rem);
     }
     .mn-info {
-      margin: 0; font: 400 clamp(1.05rem, 2.6vw, 2.2rem)/1.35 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
-    }
-    .mn-flower {
-      position: absolute; right: clamp(1.5rem, 10vw, 10rem); bottom: clamp(1.5rem, 10vw, 10rem);
-      width: clamp(4.5rem, 13.33vw, 9rem); aspect-ratio: 671 / 643;
-      background: var(--mn-rose);
-      -webkit-mask: url(../assets/flower.svg) center / contain no-repeat;
-              mask: url(../assets/flower.svg) center / contain no-repeat;
+      margin: 0; font: 400 clamp(1rem, min(2vw, 3vh), 1.8rem)/1.35 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
     }
     @media (max-width: 760px) {
       .mn-details { max-width: none; }
+      .mn-when { font-size: clamp(1.75rem, 8vw, 3rem); }
+      .mn-title { font-size: 21vw; }
     }
   </style>
 </head>
@@ -89,7 +83,7 @@
 
   <main class="mn">
     <p class="mn-kicker">Movie night</p>
-    <h1 class="mn-title"><span>The</span><span>Sting</span></h1>
+    <h1 class="mn-title">The Sting</h1>
     <p class="mn-cast">Paul Newman &amp; Robert Redford · 1973</p>
 
     <div class="mn-details">
@@ -97,12 +91,15 @@
       <p class="mn-info">6p at Dot’s, Roscoe Village<br>Popcorn and dirty sodas</p>
     </div>
 
-    <span class="mn-flower" aria-hidden="true"></span>
   </main>
 
   <div data-site-footer></div>
   <script src="../footer.js" data-root=".."></script>
 
+
+  <!-- Pinned bottom-right for the whole page, as on the other pages. Last in
+       the body so it paints over the footer that scrolls beneath it. -->
+  <img src="../assets/flower.svg" class="flower flower--pinned" alt="" aria-hidden="true">
 
   <!-- Cloudflare Web Analytics — cookieless, so no consent banner needed. -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e5f288179732448685ad16682bf4dd3d"}'></script>
