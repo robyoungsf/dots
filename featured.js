@@ -44,6 +44,14 @@
 
   var FEATURED = [
     {
+      photo: "assets/featured/dark-chocolate-orange-latte.jpg",
+      name: "Dark Chocolate Orange Latte",
+      alt:
+        "A dark chocolate orange latte with a leaf of latte art in a red cup " +
+        "and saucer, garnished with a dried orange slice and a curl of " +
+        "orange peel, on a wood table against a brick wall",
+    },
+    {
       photo: "assets/featured/sweet-potato-latte-marshmallow-foam.jpg",
       name: "Sweet Potato Latte with Marshmallow Foam",
       alt:
