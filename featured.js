@@ -37,10 +37,17 @@
  *           drink) to keep at the centre of the screen as the hero crops to
  *           fill it. Needed for portrait shots, which lose most of their
  *           height on a wide screen; without it the crop is simply centred.
+ *   buy     optional { href, label }: a button under the name that opens
+ *           href in a new tab, e.g. the gift card slide.
  */
 (function () {
   var script = document.currentScript;
   var root = (script && script.dataset.root) || ".";
+
+  /* Same Toast gift card page as the nav's "Gift Cards" link (nav.js). Keep
+     the two in step if it ever moves. */
+  var GIFT_CARDS =
+    "https://order.toasttab.com/egiftcards/dots-2000-west-addison-street";
 
   var FEATURED = [
     {
@@ -98,6 +105,18 @@
         "A faded black cap embroidered with Dot’s pink flower, sitting in a " +
         "bed of pink impatiens on a Roscoe Village street corner",
     },
+    {
+      photo: "assets/featured/gift-card.jpg",
+      name: "Dot’s Gift Card",
+      alt:
+        "A black Dot’s gift card with a cream flower, tucked into a pink " +
+        "envelope on a marble table in warm light",
+      focus: [0.52, 0.45],
+      buy: {
+        href: GIFT_CARDS,
+        label: "Buy now",
+      },
+    },
   ];
 
   /* How long each slide holds before the next one fades in. */
@@ -127,6 +146,11 @@
       '<figcaption class="hero-caption">' +
       '<h2 class="hero-name">' + esc(d.name) + "</h2>" +
       (d.blurb ? '<p class="hero-blurb">' + esc(d.blurb) + "</p>" : "") +
+      (d.buy
+        ? '<a class="hero-buy" href="' + esc(d.buy.href) +
+          '" target="_blank" rel="noopener noreferrer">' +
+          esc(d.buy.label) + "</a>"
+        : "") +
       "</figcaption>" +
       "</figure>"
     );
