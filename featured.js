@@ -54,9 +54,9 @@
       photo: "assets/featured/dark-chocolate-orange-latte.jpg",
       name: "Dark Chocolate Orange Latte",
       alt:
-        "A dark chocolate orange latte with a leaf of latte art in a red cup " +
-        "and saucer, garnished with a dried orange slice and a curl of " +
-        "orange peel, on a wood table against a brick wall",
+        "A dark chocolate orange latte in a red cup and saucer, topped with " +
+        "a dried orange slice and chocolate shavings, on a wood table " +
+        "strung with holiday lights",
     },
     {
       photo: "assets/featured/sweet-potato-latte-marshmallow-foam.jpg",
@@ -96,7 +96,9 @@
     {
       photo: "assets/featured/iced-latte-raspberry-cold-foam.jpg",
       name: "Iced Latte with Raspberry Cold Foam",
-      alt: "An iced latte topped with raspberry cold foam",
+      alt:
+        "An iced latte in a clear glass, topped with raspberry cold foam " +
+        "swirled in pink, on a marble counter",
     },
     {
       photo: "assets/featured/dots-all-purpose-hat.jpg",
