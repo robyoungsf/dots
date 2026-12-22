@@ -225,7 +225,7 @@
     // home page's featured-drink hero and location split, and the About
     // page's green-and-photo split.
     var DARK =
-      ".page--backdrop, .page--backdrop ~ .site-footer, .menu-page ~ .site-footer, .gallery, .home-hero, .locations-split, .about-split";
+      ".page--backdrop, .page--backdrop ~ .site-footer, .menu-page ~ .site-footer, .gallery, .home-hero, .locations-split, .movie-night:not(.dj-session), .about-split";
     /* The scrim is for legibility over photos only, never over flat colour:
        no footer (they're all solid green or beige), no menu, and on Our Story
        only the photo half. Dark green already reads the cream nav, and the

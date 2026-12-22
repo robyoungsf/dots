@@ -1149,13 +1149,15 @@ html.js-fade.is-ready .page-bg-photo.is-loaded {
 /* Location pages, About (a backdrop page too) and the menu close on solid
    dark green with cream text, rather than the frosted copy of the photo. */
 body:has(.page--backdrop) .site-footer,
-body:has(.menu-page) .site-footer {
+body:has(.menu-page) .site-footer,
+body:has(.about-split) .site-footer {
   background: var(--accent);
   color: var(--bg);
 }
 
 body:has(.page--backdrop) .site-footer .tagline,
-body:has(.menu-page) .site-footer .tagline {
+body:has(.menu-page) .site-footer .tagline,
+body:has(.about-split) .site-footer .tagline {
   color: var(--bg);
 }
 
@@ -1163,6 +1165,8 @@ body:has(.page--backdrop) .site-footer::before,
 body:has(.page--backdrop) .site-footer::after,
 body:has(.menu-page) .site-footer::before,
 body:has(.menu-page) .site-footer::after,
+body:has(.about-split) .site-footer::before,
+body:has(.about-split) .site-footer::after,
 .site-footer.has-footer-slide::before,
 .site-footer.has-footer-slide::after {
   content: none;
@@ -2418,3 +2422,128 @@ html.js-fade .location-panel-image.is-loaded {
 }
 .site-hours-day { font-weight: 400; }
 .site-hours-time.is-closed { color: #EC9D9D; }
+
+/* Movie night section on the home page: the same layout as the movie night
+   page (movienight/harry-met-sally), sitting below the location panels. */
+.movie-night {
+  --mn-pine: #242D1D; --mn-cream: #F8ECD4; --mn-rose: #EC9D9D;
+  background: var(--mn-pine); color: var(--mn-cream);
+  min-height: 100vh; min-height: 100svh;
+  padding: clamp(5.5rem, 14vh, 9rem) var(--edge-inset) clamp(1.25rem, 5vh, 4rem);
+  display: flex; flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.movie-night-kicker {
+  margin: 0;
+  font: 500 clamp(.75rem, min(1.4vw, 2vh), 1rem)/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--mn-rose);
+}
+.movie-night-title {
+  font-family: "Instrument Serif", "Times New Roman", serif; font-weight: 400;
+  -webkit-text-stroke: .025em currentColor; font-synthesis: none;
+  letter-spacing: .04em; line-height: .95;
+  font-size: clamp(3.5rem, min(13vw, 17vh), 12rem);
+  margin: clamp(.5rem, 2vh, 1.5rem) 0 0;
+}
+.movie-night-title span { display: block; white-space: nowrap; }
+.movie-night-cast {
+  margin: clamp(.5rem, 2vh, 1.5rem) 0 0;
+  font: 400 clamp(.95rem, min(2.2vw, 3vh), 1.8rem)/1.3 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+.movie-night-details { margin-top: auto; max-width: 62%; }
+.movie-night-when {
+  font-family: "Instrument Serif", "Times New Roman", serif; font-weight: 400;
+  -webkit-text-stroke: .025em currentColor; font-synthesis: none; letter-spacing: .04em;
+  font-size: clamp(2rem, min(5.5vw, 8vh), 5rem); line-height: 1.02;
+  margin: 0 0 clamp(.5rem, 1.5vh, 1.25rem);
+}
+.movie-night-info {
+  margin: 0; font: 400 clamp(1rem, min(2vw, 3vh), 1.8rem)/1.35 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+/* DJ session: rose band with pine type. */
+.dj-session {
+  background: color-mix(in srgb, var(--mn-rose) 15%, var(--mn-cream)); color: var(--mn-pine);
+}
+.dj-session .movie-night-kicker { color: var(--mn-rose); }
+/* One line: the title is longer than the movie night's, so it sets smaller. */
+.dj-session .movie-night-title { font-size: clamp(2.5rem, min(7.5vw, 12vh), 8rem); }
+/* The date sits level with the pinned corner flower. The flower's centre is
+   half its height above its bottom edge (desktop: 88px wide, ~84px tall, so
+   ~42px; phone: 64px wide, ~61px tall, so ~31px), and the section's bottom
+   padding is set so the date line's centre lands on that point. */
+.dj-session {
+  /* Title starts about 45% of the way down the screen, as the movie night title does. */
+  padding-top: 45vh;
+  --dj-date: clamp(2rem, min(5.5vw, 8vh), 5rem);
+  --dj-info: clamp(1rem, min(2vw, 3vh), 1.8rem);
+  --dj-gap: clamp(.5rem, 1.5vh, 1.25rem);
+  padding-bottom: calc(var(--edge-inset) + 42px - var(--dj-gap) - 1.35 * var(--dj-info) - 0.51 * var(--dj-date));
+}
+@media (max-width: 760px) {
+  .dj-session {
+    --dj-date: clamp(1.75rem, 8vw, 3rem);
+    padding-bottom: calc(1.25rem + 31px - var(--dj-gap) - 1.35 * var(--dj-info) - 0.51 * var(--dj-date));
+  }
+}
+@media (max-width: 760px) {
+  .movie-night-details { max-width: none; }
+  .movie-night-when { font-size: clamp(1.75rem, 8vw, 3rem); }
+  .movie-night-title { font-size: 19vw; }
+}
+
+/* Movie night and DJ session side by side, two equal full-height halves like
+   the locations split above. */
+/* Movie night and the DJ session side by side, two equal full-height halves
+   like the locations split above. */
+.events-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.events-split > .movie-night {
+  padding-left: clamp(2rem, 5vw, 5rem);
+  padding-right: clamp(2rem, 5vw, 5rem);
+  /* Both titles sit about 45% of the way down the screen, on the same line. */
+  padding-top: 45vh;
+  min-width: 0;
+  /* The date line sits level with the pinned flower (see .dj-session below),
+     and the details hang beneath it, so both halves share one baseline. */
+  --dj-date: clamp(1.5rem, min(3.2vw, 4.5vh), 3rem);
+  --dj-info: clamp(.8rem, min(1.2vw, 1.6vh), 1rem);
+  --dj-gap: clamp(.5rem, 1.5vh, 1.25rem);
+  padding-bottom: calc(var(--edge-inset) + 27px - 0.51 * var(--dj-date));
+}
+/* Both titles share one size; the dates and details sit smaller beneath. */
+.events-split .movie-night-title {
+  font-size: clamp(2.5rem, min(7vw, 14vh), 8rem);
+}
+.events-split .movie-night-when {
+  font-size: clamp(1.5rem, min(3.2vw, 4.5vh), 3rem);
+  white-space: nowrap;
+}
+.events-split .movie-night-cast,
+.events-split .movie-night-info {
+  font-size: clamp(.8rem, min(1.2vw, 1.6vh), 1rem);
+  opacity: .72;
+}
+/* Both date lines sit at the same height: the date is the bottom-most fixed
+   element and the details hang beneath it, so the padding alone sets its
+   position. The DJ date is also level with the pinned corner flower. */
+.events-split .movie-night-details { position: relative; }
+.events-split .movie-night-info {
+  position: absolute; left: 0; top: 100%;
+  margin-top: var(--dj-gap);
+}
+.events-split .dj-session {
+  --dj-date: clamp(1.5rem, min(3.2vw, 4.5vh), 3rem);
+  --dj-info: clamp(.8rem, min(1.2vw, 1.6vh), 1rem);
+  --dj-gap: clamp(.5rem, 1.5vh, 1.25rem);
+  padding-bottom: calc(var(--edge-inset) + 27px - 0.51 * var(--dj-date));
+}
+@media (max-width: 760px) {
+  .events-split { grid-template-columns: 1fr; }
+  .events-split > .movie-night { padding-left: var(--edge-inset); padding-right: var(--edge-inset); padding-bottom: clamp(1.25rem, 5vh, 4rem); }
+  .events-split .movie-night-info { position: static; margin-top: .75rem; }
+  .events-split .dj-session { padding-bottom: calc(1.25rem + 31px - var(--dj-gap) - 1.35 * var(--dj-info) - 0.51 * var(--dj-date)); }
+  .events-split .movie-night-title { font-size: 13vw; }
+}

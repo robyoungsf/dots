@@ -21,6 +21,9 @@
     '<p class="tagline"><b class="footer-col-title">Fulton Market</b>' +
     '1001 W Fulton Market<br>Chicago, IL 60607<br>7a&ndash;1p every day</p>' +
     "</div>" +
+    '<div class="footer-col">' +
+    '<p class="tagline"><b class="footer-col-title">Ukrainian Village</b>Coming January 2027</p>' +
+    "</div>" +
     "</div>" +
     "</div>" +
     "</div>" +
