@@ -2056,19 +2056,18 @@ body:has(.menu-page) .site-footer::after,
   outline-offset: 1px;
 }
 
-/* Whole pixels, not rem. At 0.6rem the dot is 9.6px, so with 1px borders the
-   fill is clipped to a 7.6px box whose bottom edge lands mid-pixel and
-   antialiases into a hairline gap along the bottom of the bar. 10px leaves an
-   8px inner box, so every edge is on a pixel boundary. */
+/* Whole pixels, not rem: at 0.6rem the dot is 9.6px, which antialiases its
+   edges. 10px keeps every edge on a pixel boundary. No border: a dot is a
+   solid fill. Dots not on screen sit at 20% of the cream. */
 .hero-dot {
   position: relative;
   overflow: hidden;
   width: 10px;
   height: 10px;
   padding: 0;
-  border: 1px solid var(--bg);
+  border: 0;
   border-radius: 5px;
-  background: transparent;
+  background: color-mix(in srgb, var(--bg) 20%, transparent);
   cursor: pointer;
   transition: width var(--hero-dot-stretch) ease;
 }
@@ -2141,6 +2140,7 @@ html.js-fade:not(.is-ready) .hero-dot.is-active .hero-dot-fill {
 
   .hero-dot.is-active {
     width: 10px;
+    background: var(--bg);
   }
 
   .hero-dot.is-active .hero-dot-fill {
