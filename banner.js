@@ -52,13 +52,13 @@
   var svgNS = "http://www.w3.org/2000/svg";
 
   function chevron() {
-    /* A chevron after the text says "go there" or "open", in place of an underline. */
+    /* An arrow after the text says "go there" or "open", in place of an underline. */
     var chev = document.createElementNS(svgNS, "svg");
     chev.setAttribute("viewBox", "0 0 10 10");
     chev.setAttribute("aria-hidden", "true");
     chev.setAttribute("class", "site-banner-chev");
     var path = document.createElementNS(svgNS, "path");
-    path.setAttribute("d", "M3.5 1.5 7.5 5 3.5 8.5");
+    path.setAttribute("d", "M1.5 5h7M5.5 2l3 3-3 3");
     chev.appendChild(path);
     return chev;
   }
