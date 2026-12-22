@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dot’s — Holiday hours Instagram post</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <style>
+    /* Instagram spec from brand/index.html: 1080 × 1440 (3:4), 120px in from every edge.
+       Wordmark top-left at 20% of width; flower bottom-right at two-thirds the wordmark's width. */
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #ddd; }
+    .post {
+      position: relative;
+      width: 1080px; height: 1440px;
+      background: #242D1D; color: #F8ECD4;
+      padding: 120px;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+    .wordmark {
+      width: 216px; aspect-ratio: 203 / 114;
+      background: #F8ECD4;
+      -webkit-mask: url(../../../assets/dots-logo.svg) center / contain no-repeat;
+              mask: url(../../../assets/dots-logo.svg) center / contain no-repeat;
+    }
+    .text {
+      flex: 1;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-bottom: 40px;
+    }
+    .headline {
+      margin: 0;
+      font-family: "Instrument Serif", "Times New Roman", serif; font-weight: 400;
+      -webkit-text-stroke: 0.025em currentColor; font-synthesis: none; letter-spacing: 0.04em;
+      font-size: 109px; line-height: 1.02; white-space: nowrap;
+    }
+    /* Hours as a two-column table: day on the left, hours on the right, a rule between rows. */
+    .hours {
+      margin: 72px 0 0;
+      list-style: none; padding: 0;
+      border-top: 2px solid rgba(248, 236, 212, .35);
+    }
+    .hours li {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 30px 0;
+      border-bottom: 2px solid rgba(248, 236, 212, .35);
+      font: 500 48px/1.1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+      white-space: nowrap;
+    }
+    .hours .day { font-weight: 400; }
+    .hours .time { font-weight: 500; }
+    .hours .closed { color: #EC9D9D; }
+    .flower {
+      width: 144px; aspect-ratio: 671 / 643;
+      align-self: flex-end;
+      background: #EC9D9D;
+      -webkit-mask: url(../../../assets/flower.svg) center / contain no-repeat;
+              mask: url(../../../assets/flower.svg) center / contain no-repeat;
+    }
+  </style>
+</head>
+<body>
+  <main class="post" id="post">
+    <span class="wordmark" role="img" aria-label="Dot’s wordmark"></span>
+    <div class="text">
+      <h1 class="headline">Holiday Hours</h1>
+      <ul class="hours">
+        <li><span class="day">Christmas Eve</span><span class="time closed">Closed</span></li>
+        <li><span class="day">Christmas Day</span><span class="time closed">Closed</span></li>
+        <li><span class="day">Dec 26–27</span><span class="time">9a–5p</span></li>
+        <li><span class="day">New Year’s Eve</span><span class="time">9a–5p</span></li>
+        <li><span class="day">New Year’s Day</span><span class="time">9a–5p</span></li>
+      </ul>
+    </div>
+    <span class="flower" aria-hidden="true"></span>
+  </main>
+</body>
+</html>
