@@ -2316,3 +2316,69 @@ html.js-fade .location-panel-image.is-loaded {
   stroke-linejoin: round;
 }
 .site-banner-chev path { fill: none; }
+
+/* Movie night panel on the home page, under the drink gallery: the same pine
+   layout as the movie night page (kicker, title, cast, date, details). */
+.movie-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 6rem var(--edge-inset);
+  background: var(--accent);
+  color: #F8ECD4;
+  text-decoration: none;
+  background-image: none;
+}
+.movie-kicker {
+  font: 500 clamp(0.75rem, 1.4vw, 1rem)/1 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #EC9D9D;
+}
+.movie-title {
+  display: block;
+  margin-top: 1rem;
+  font-family: "Instrument Serif", "Times New Roman", serif;
+  font-weight: 400;
+  -webkit-text-stroke: 0.025em currentColor;
+  font-synthesis: none;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  font-size: clamp(3rem, min(12vw, 16vh), 11rem);
+}
+.movie-cast {
+  display: block;
+  margin-top: 1rem;
+  font: 400 clamp(0.95rem, min(2.2vw, 3vh), 1.8rem)/1.3 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+.movie-when {
+  display: block;
+  margin-top: auto;
+  padding-top: 3rem;
+  font-family: "Instrument Serif", "Times New Roman", serif;
+  font-weight: 400;
+  -webkit-text-stroke: 0.025em currentColor;
+  font-synthesis: none;
+  letter-spacing: 0.04em;
+  font-size: clamp(2rem, min(5.5vw, 8vh), 5rem);
+  line-height: 1.02;
+}
+.movie-info {
+  display: block;
+  margin-top: 0.75rem;
+  font: 400 clamp(1rem, min(2vw, 3vh), 1.8rem)/1.35 "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+}
+.movie-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 760px) {
+  .movie-panel { min-height: 0; padding: 4rem var(--edge-inset); }
+  .movie-title { font-size: 12vw; }
+}
